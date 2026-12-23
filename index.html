@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made On Mars</title>
+<meta name="description" content="A small game studio located in Boston, Massachusetts. We're busy at work on our first game, Interstellar, Inc.">
+<meta name="theme-color" content="#050a12">
+<link rel="canonical" href="https://madeonmars.games/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Made On Mars">
+<meta property="og:title" content="Made On Mars">
+<meta property="og:description" content="A small game studio located in Boston, Massachusetts. We're busy at work on our first game, Interstellar, Inc.">
+<meta property="og:url" content="https://madeonmars.games/">
+<meta property="og:image" content="https://madeonmars.games/interstellar-inc.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+  // STEAM LINK: paste the store page address between the quotes once it is public.
+  // While it is empty, the card reads "Coming soon to Steam" and is not a link.
+  const STEAM_URL = "";
+</script>
+
+<style>
+@font-face{font-family:Saira;src:url(fonts/saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+:root{color-scheme:dark;--night:#050a12;--paper:#eef6ff;--star:#8fdcff;--gutter:clamp(20px,6vw,104px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--paper);font:400 18px/1.55 Saira,"Avenir Next","Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--star);outline-offset:4px}
+
+.page{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-inline:var(--gutter)}
+.sky{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.sky img{display:block;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(5 10 18/.8) 0,rgb(5 10 18/.45) 40%,rgb(5 10 18/.2) 70%)}
+
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(48%,540px));align-items:center;gap:clamp(32px,6vw,112px);width:100%;max-width:1320px;margin-inline:auto;padding-block:56px 24px}
+h1{margin:0 0 22px;font-size:clamp(44px,6.2vw,96px);font-weight:750;font-stretch:78%;line-height:.95;letter-spacing:-.01em}
+.about p{margin:0;font-size:20px;text-wrap:balance}
+.about p+p{margin-top:4px}
+
+.card{display:block;overflow:hidden;border-radius:10px;background:#07101c;box-shadow:0 0 0 1px rgb(143 220 255/.28),0 24px 60px rgb(0 4 12/.55);text-decoration:none}
+.card h2{margin:0;line-height:0}
+.card img{width:100%;height:auto}
+.card div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;padding:16px 20px 18px}
+.card p{margin:0}
+.card .steam{color:var(--star);font-weight:650;font-stretch:88%}
+a.card[href]{transition:box-shadow .15s}
+a.card[href]:hover{box-shadow:0 0 0 2px var(--star),0 24px 60px rgb(0 4 12/.55)}
+a.card[href] .steam{text-decoration:underline;text-underline-offset:4px}
+
+footer{width:100%;max-width:1320px;margin-inline:auto;padding-block:20px 26px;font-size:15px}
+footer a{display:inline-block;padding-block:10px;text-underline-offset:3px}
+
+/* Phone and portrait: one column, over the tall backdrop. */
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  .sky img{object-position:50% 0}
+  .sky::after{background:linear-gradient(180deg,rgb(5 10 18/.5) 0,rgb(5 10 18/.62) 100%)}
+  main{grid-template-columns:minmax(0,1fr);align-content:center;gap:40px;max-width:600px;padding-block:48px 16px}
+  h1{font-size:clamp(48px,14.5vw,96px);margin-bottom:16px}
+  .about p{font-size:19px}
+  footer{max-width:600px}
+}
+@media (prefers-reduced-motion:reduce){a.card[href]{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sky">
+    <picture>
+      <source media="(max-width:820px),(max-aspect-ratio:1/1)" srcset="backdrop-tall.jpg">
+      <img src="backdrop-wide.jpg" alt="">
+    </picture>
+  </div>
+
+  <main>
+    <section class="about">
+      <h1>Made On Mars</h1>
+      <p>A small game studio located in Boston, Massachusetts.</p>
+      <p>We're busy at work on our first game.</p>
+    </section>
+
+    <a class="card" id="game">
+      <!-- COVER: to change it, replace interstellar-inc.png with another 920 x 430 Steam header, keeping the file name. -->
+      <h2><img src="interstellar-inc.png" width="920" height="430" alt="Interstellar, Inc"></h2>
+      <div>
+        <p>Start with a single ship and a dream.</p>
+        <p class="steam" id="steam">Coming soon to Steam</p>
+      </div>
+    </a>
+  </main>
+
+  <footer><a href="mailto:support@madeonmars.games">support@madeonmars.games</a></footer>
+</div>
+<script>
+  if (STEAM_URL) {
+    document.getElementById("game").href = STEAM_URL;
+    document.getElementById("steam").textContent = "See it on Steam";
+  }
+</script>
+</body>
+</html>
