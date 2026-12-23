@@ -41,15 +41,19 @@ h1{margin:0 0 22px;font-size:clamp(44px,6.2vw,96px);font-weight:750;font-stretch
 .about p{margin:0;font-size:20px;text-wrap:balance}
 .about p+p{margin-top:4px}
 
-.card{display:block;overflow:hidden;border-radius:10px;background:#07101c;box-shadow:0 0 0 1px rgb(143 220 255/.28),0 24px 60px rgb(0 4 12/.55);text-decoration:none}
+.card{display:block;overflow:hidden;border-radius:12px;background:#0a1626;text-decoration:none;
+  box-shadow:0 0 0 2px rgb(143 220 255/.6),0 0 0 9px rgb(2 6 12/.5),0 14px 28px rgb(0 0 0/.55),0 36px 80px rgb(0 0 0/.75);
+  transition:transform .18s ease,box-shadow .18s ease}
+/* The lift and the button switch on by themselves once STEAM_URL is filled in. */
+a.card[href]:hover,a.card[href]:focus-visible{transform:translateY(-5px);
+  box-shadow:0 0 0 2px var(--star),0 0 0 9px rgb(2 6 12/.5),0 0 46px 6px rgb(76 195 255/.38),0 44px 90px rgb(0 0 0/.8)}
+a.card[href]:active{transform:translateY(-1px)}
 .card h2{margin:0;line-height:0}
 .card img{width:100%;height:auto}
-.card div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;padding:16px 20px 18px}
+.card div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding:16px 20px 18px}
 .card p{margin:0}
 .card .steam{color:var(--star);font-weight:650;font-stretch:88%}
-a.card[href]{transition:box-shadow .15s}
-a.card[href]:hover{box-shadow:0 0 0 2px var(--star),0 24px 60px rgb(0 4 12/.55)}
-a.card[href] .steam{text-decoration:underline;text-underline-offset:4px}
+a.card[href] .steam{padding:7px 15px;border-radius:7px;background:var(--star);color:#04121f;font-size:17px;line-height:1.35}
 
 footer{width:100%;max-width:1320px;margin-inline:auto;padding-block:20px 26px;font-size:15px}
 footer a{display:inline-block;padding-block:10px;text-underline-offset:3px}
@@ -63,7 +67,8 @@ footer a{display:inline-block;padding-block:10px;text-underline-offset:3px}
   .about p{font-size:19px}
   footer{max-width:600px}
 }
-@media (prefers-reduced-motion:reduce){a.card[href]{transition:none}}
+@media (max-width:480px){a.card[href] .steam{width:100%;margin-top:8px;text-align:center}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}a.card[href]:hover,a.card[href]:focus-visible,a.card[href]:active{transform:none}}
 </style>
 </head>
 <body>
