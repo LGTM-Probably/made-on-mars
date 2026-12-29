@@ -18,9 +18,11 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <script>
-  // STEAM LINK: paste the store page address between the quotes once it is public.
-  // While it is empty, the card reads "Coming soon to Steam" and is not a link.
-  const STEAM_URL = "";
+  // STEAM: paste the game's Steam app number between the quotes once the store page is public
+  // (the number in its address: store.steampowered.com/app/NUMBER).
+  // While it is empty, the page shows the "Coming soon to Steam" card.
+  // Once it is filled in, Steam's own store widget takes the card's place.
+  const STEAM_APP_ID = "";
 </script>
 
 <style>
@@ -36,24 +38,23 @@ a{color:inherit}
 .sky img{display:block;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
 .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(5 10 18/.8) 0,rgb(5 10 18/.45) 40%,rgb(5 10 18/.2) 70%)}
 
-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(48%,540px));align-items:center;gap:clamp(32px,6vw,112px);width:100%;max-width:1320px;margin-inline:auto;padding-block:56px 24px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(48%,var(--game-width,540px)));align-items:center;gap:clamp(32px,6vw,112px);width:100%;max-width:1320px;margin-inline:auto;padding-block:56px 24px}
 h1{margin:0 0 22px;font-size:clamp(44px,6.2vw,96px);font-weight:750;font-stretch:78%;line-height:.95;letter-spacing:-.01em}
 .about p{margin:0;font-size:20px;text-wrap:balance}
 .about p+p{margin-top:4px}
 
-.card{display:block;overflow:hidden;border-radius:12px;background:#0a1626;text-decoration:none;
-  box-shadow:0 0 0 3px var(--star),0 0 0 13px rgb(1 4 9/.82),0 0 34px 14px rgb(76 195 255/.28),0 22px 44px 10px rgb(0 0 0/.8),0 48px 110px 24px rgb(0 0 0/.85);
-  transition:transform .18s ease,box-shadow .18s ease}
-/* The lift and the button switch on by themselves once STEAM_URL is filled in. */
-a.card[href]:hover,a.card[href]:focus-visible{transform:translateY(-5px);
-  box-shadow:0 0 0 3px #d9f3ff,0 0 0 13px rgb(1 4 9/.82),0 0 60px 22px rgb(76 195 255/.55),0 28px 54px 12px rgb(0 0 0/.8),0 56px 120px 26px rgb(0 0 0/.85)}
-a.card[href]:active{transform:translateY(-1px)}
+.card{overflow:hidden;border-radius:12px;background:#0a1626;
+  box-shadow:0 0 0 3px var(--star),0 0 0 13px rgb(1 4 9/.82),0 0 34px 14px rgb(76 195 255/.28),0 22px 44px 10px rgb(0 0 0/.8),0 48px 110px 24px rgb(0 0 0/.85)}
 .card h2{margin:0;line-height:0}
 .card img{width:100%;height:auto}
 .card div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding:16px 20px 18px}
 .card p{margin:0}
 .card .steam{color:var(--star);font-weight:650;font-stretch:88%}
-a.card[href] .steam{padding:7px 15px;border-radius:7px;background:var(--star);color:#04121f;font-size:17px;line-height:1.35}
+
+/* Steam's own store widget, in the card's place, up to the 646 x 190 size Steam makes it for.
+   color-scheme matches Steam's page so the frame stays see-through. */
+main:has(.widget){--game-width:646px}
+.widget{display:block;width:100%;height:190px;border:0;color-scheme:light}
 
 footer{width:100%;max-width:1320px;margin-inline:auto;padding-block:20px 26px;font-size:15px}
 footer a{display:inline-block;padding-block:10px;text-underline-offset:3px}
@@ -67,8 +68,6 @@ footer a{display:inline-block;padding-block:10px;text-underline-offset:3px}
   .about p{font-size:19px}
   footer{max-width:600px}
 }
-@media (max-width:480px){a.card[href] .steam{width:100%;margin-top:8px;text-align:center}}
-@media (prefers-reduced-motion:reduce){.card{transition:none}a.card[href]:hover,a.card[href]:focus-visible,a.card[href]:active{transform:none}}
 </style>
 </head>
 <body>
@@ -87,23 +86,27 @@ footer a{display:inline-block;padding-block:10px;text-underline-offset:3px}
       <p>We're busy at work on our first game.</p>
     </section>
 
-    <a class="card" id="game">
+    <div class="card" id="game">
       <!-- COVER: to change it, replace interstellar-inc.png with another 920 x 430 Steam header, keeping the file name. -->
       <h2><img src="interstellar-inc.png" width="920" height="430" alt="Interstellar, Inc"></h2>
       <div>
         <p>Start with a single ship and a dream.</p>
-        <p class="steam" id="steam">Coming soon to Steam</p>
+        <p class="steam">Coming soon to Steam</p>
       </div>
-    </a>
+    </div>
+    <script>
+      // Steam's store widget: the wishlist button before release, the price and buy button after.
+      if (STEAM_APP_ID) {
+        const widget = document.createElement("iframe");
+        widget.className = "widget";
+        widget.title = "Interstellar, Inc on Steam";
+        widget.src = "https://store.steampowered.com/widget/" + STEAM_APP_ID + "/";
+        document.getElementById("game").replaceWith(widget);
+      }
+    </script>
   </main>
 
   <footer><a href="mailto:support@madeonmars.games">support@madeonmars.games</a></footer>
 </div>
-<script>
-  if (STEAM_URL) {
-    document.getElementById("game").href = STEAM_URL;
-    document.getElementById("steam").textContent = "See it on Steam";
-  }
-</script>
 </body>
 </html>
